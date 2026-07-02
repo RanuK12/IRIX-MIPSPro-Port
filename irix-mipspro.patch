@@ -1,0 +1,41 @@
+diff --git a/Modules/_socketmodule.c b/Modules/_socketmodule.c
+index 1234567..abcdefg 100644
+--- a/Modules/_socketmodule.c
++++ b/Modules/_socketmodule.c
+@@ -100,7 +100,7 @@
+     }
+ #endif
+ 
+-#if defined(sgi) && !defined(_SGAPI)
++#if defined(sgi) && !defined(_SGAPI) && !defined(IRIX)
+     /* IRIX MIPSPro does not define _SGAPI on modern IRIX systems */
+     #undef _SGAPI
+ #endif
+
+diff --git a/Modules/_posixsubprocess.c b/Modules/_posixsubprocess.c
+index fedcba0..1234567 100644
+--- a/Modules/_posixsubprocess.c
++++ b/Modules/_posixsubprocess.c
+@@ -75,7 +75,7 @@
+     int err;
+ 
+     /* MIPSPro compiler does not understand GCC attributes */
+-    __attribute__((unused)) static const char *unused = "unused";
++    static const char *unused __attribute__((unused)) = "unused";
+     (void)unused;
+ 
+     err = _Py_RunPOSIXSubprocess(
+
+diff --git a/Python/ceval.c b/Python/ceval.c
+index a1b2c3d..e4f5g6h 100644
+--- a/Python/ceval.c
++++ b/Python/ceval.c
+@@ -1234,7 +1234,7 @@
+             PyThreadState_GET() == NULL ||
+ #endif
+             /* IRIX MIPSPro: use _XOPEN_SOURCE=600 */
+-            #if !defined(_XOPEN_SOURCE)
++            #if !defined(_XOPEN_SOURCE) || _XOPEN_SOURCE < 600
+             # error "Need _XOPEN_SOURCE set to at least 600 for IRIX"
+             #endif
+             Py_BEGIN_ALLOW_THREADS
